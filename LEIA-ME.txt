@@ -1,0 +1,30 @@
+Feliz aniversário! - mosaico de felicitações em várias línguas
+
+COMO USAR
+1. Extraia o ZIP e abra o index.html (Chrome, Safari do iPhone, Android, PC).
+   Dica no iPhone: salve o ZIP em Arquivos, extraia, e abra o index.html no Safari.
+2. A foto já vem carregada. O vídeo roda em ciclo de 31s:
+   "Feliz aniversário!" gigante -> zoom out -> mural de felicitações e "Feliz aniversário"
+   em várias línguas -> retrato colorido -> holofote (olhos, sorriso, brinco, cabelo)
+   -> a foto real aparece -> zoom na palavra -> repete.
+3. Toque/arraste na tela para mover o holofote com o dedo.
+4. Botão ⚙ (canto esquerdo): trocar foto, trocar frase, pausar, reiniciar, tela limpa.
+   - Frase vazia = o mural completo (saúde, paz, prosperidade, "Deus continue te abençoando" e mais).
+   - Para gravar a tela: use "Tela limpa" e a gravação de tela do celular.
+
+ARQUIVOS
+- index.html : a página (tudo dentro, sem internet)
+- foto.js    : foto padrão embutida em base64
+
+Para trocar as felicitações, edite a lista LANGS no começo do script do index.html.
+OBS: as traduções foram feitas por IA; vale conferir alguma língua que você conheça.
+
+TROCAR A FOTO (3 jeitos)
+1) Mais fácil: abra o gerar-foto.html, escolha a foto, clique em "Baixar foto.js" e
+   substitua o foto.js da pasta. Depois abra o index.html (duplo clique funciona).
+2) Sem mexer em arquivo: abra o index.html, toque no botão ⚙ e use "Escolher foto".
+3) Foto por caminho (ex.: FOTO.jpeg): deixe o foto.js com a linha
+      window.FOTO_PADRAO = "FOTO.jpeg";
+   e abra o index.html por servidor (extensão Live Server do VS Code, ou
+   "python -m http.server 8000" na pasta e acesse http://localhost:8000).
+   Com duplo clique o navegador bloqueia a foto por caminho.

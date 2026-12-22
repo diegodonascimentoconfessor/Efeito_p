@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gerar foto.js</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b0b10; color: #eee; margin: 0; padding: 24px; max-width: 520px; margin-inline: auto; line-height: 1.5; }
+  h1 { font-size: 20px; }
+  input[type=file] { width: 100%; padding: 10px; background: #1a1a22; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 16px; }
+  button { margin-top: 14px; width: 100%; min-height: 46px; border: 0; border-radius: 10px; background: #ff2e63; color: #fff; font-weight: 700; font-size: 15px; }
+  button:disabled { opacity: .4; }
+  canvas { width: 100%; margin-top: 14px; border-radius: 10px; background: #000; display: none; }
+  p, li { color: #bbb; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>Gerar foto.js</h1>
+  <p>Escolha a sua foto, baixe o <b>foto.js</b> e coloque na pasta do projeto, substituindo o antigo. Depois é só abrir o <b>index.html</b> (funciona com duplo clique).</p>
+  <input type="file" id="f" accept="image/*" />
+  <canvas id="c"></canvas>
+  <button id="b" disabled>Baixar foto.js</button>
+  <p id="msg"></p>
+
+<script>
+const f = document.getElementById('f'), c = document.getElementById('c'), b = document.getElementById('b'), msg = document.getElementById('msg');
+let dataUrl = '';
+f.addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, 1000 / im.width, 1400 / im.height);
+    const w = Math.round(im.width * k), h = Math.round(im.height * k);
+    // reduz aos poucos para manter a qualidade
+    let src = im, sw = im.width, sh = im.height;
+    while (sw / 2 >= w && sh / 2 >= h) {
+      const t = document.createElement('canvas'); t.width = Math.ceil(sw / 2); t.height = Math.ceil(sh / 2);
+      const g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, t.width, t.height);
+      src = t; sw = t.width; sh = t.height;
+    }
+    c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
+    c.style.display = 'block';
+    dataUrl = c.toDataURL('image/jpeg', 0.86);
+    b.disabled = false;
+    msg.textContent = 'Pronto: ' + w + '×' + h + ' px, ' + Math.round(dataUrl.length / 1370) + ' KB.';
+  };
+  im.src = URL.createObjectURL(file);
+});
+b.addEventListener('click', () => {
+  const blob = new Blob(['window.FOTO_PADRAO = "' + dataUrl + '";\n'], { type: 'text/javascript' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'foto.js';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
